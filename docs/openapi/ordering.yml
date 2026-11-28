@@ -149,7 +149,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ScheduleInput'
+              $ref: '#/components/schemas/AppointmentScheduleInput'
       responses:
         201:
           description: Created. Location header contains URL of the new resource.
@@ -211,7 +211,7 @@ paths:
         500:
           $ref: '#/components/responses/InternalError'
 
-  /v1/appointment-schedules/{appointmentScheduleId}/name:
+  /v1/appointment-schedules/{appointmentScheduleId}/locked-dates:
     parameters:
       - in: path
         name: appointmentScheduleId
@@ -219,19 +219,18 @@ paths:
         schema:
           type: string
           format: uuid
-    put:
+    post:
       tags: [Schedules]
-      summary: Change the name of an appointment schedule
+      summary: Add locked dates to an appointment schedule
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              type: object
-              required: [name]
-              properties:
-                name:
-                  type: string
+              type: array
+              items:
+                type: string
+                format: date
       responses:
         204:
           description: No Content
@@ -241,18 +240,9 @@ paths:
           $ref: '#/components/responses/NotFound'
         500:
           $ref: '#/components/responses/InternalError'
-
-  /v1/appointment-schedules/{appointmentScheduleId}/locked-dates:
-    parameters:
-      - in: path
-        name: appointmentScheduleId
-        required: true
-        schema:
-          type: string
-          format: uuid
-    put:
+    delete:
       tags: [Schedules]
-      summary: Change locked dates for an appointment schedule
+      summary: Remove locked dates from an appointment schedule
       requestBody:
         required: true
         content:
@@ -1566,17 +1556,13 @@ components:
           format: time
           example: "10:00:00"
 
-    ScheduleInput:
+    AppointmentScheduleInput:
       type: object
-      required: [ companyId, name, category ]
+      required: [ appointmentCategory ]
       properties:
-        companyId:
+        appointmentCategory:
           type: string
-          format: uuid
-        name:
-          type: string
-        category:
-          type: string
+          enum: [ HYGIENE, HEALTH, ACTIVITY ]
 
     AppointmentScheduleAvailabilityFilter:
       type: object
@@ -1638,8 +1624,6 @@ components:
         id:
           type: string
           format: uuid
-        name:
-          type: string
         serviceCategory:
           type: string
         status:
