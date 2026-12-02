@@ -1558,9 +1558,9 @@ components:
 
     AppointmentScheduleInput:
       type: object
-      required: [ appointmentCategory ]
+      required: [ category ]
       properties:
-        appointmentCategory:
+        category:
           type: string
           enum: [ HYGIENE, HEALTH, ACTIVITY ]
 
