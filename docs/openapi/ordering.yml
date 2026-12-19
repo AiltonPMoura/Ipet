@@ -1263,6 +1263,16 @@ components:
 
     CustomerAddressOutput:
       type: object
+      example:
+        id: 09a46223-1757-454a-bd30-75b36f09e765
+        street: Rua das Laranjeiras
+        number: "456"
+        complement: Casa 2
+        neighborhood: Centro
+        city: Curitiba
+        state: PR
+        zipCode: 80010-170
+        isPrincipal: true
       properties:
         id:
           type: string
@@ -1288,6 +1298,14 @@ components:
     AddressData:
       type: object
       required: [street, number, neighborhood, city, state, zipCode]
+      example:
+        street: Rua das Laranjeiras
+        number: "456"
+        complement: Casa 2
+        neighborhood: Centro
+        city: Curitiba
+        state: PR
+        zipCode: 80010-170
       properties:
         street:
           type: string
@@ -1334,6 +1352,19 @@ components:
     CompanyInput:
       type: object
       required: [ companyName, email, phone, document, address ]
+      example:
+        companyName: Banho e Tosa Patinhas
+        email: contato@patinhas.com.br
+        phone: "11912345678"
+        document: "12345678000195"
+        address:
+          street: Avenida São Paulo
+          number: "1500"
+          complement: Loja 2
+          neighborhood: Jardim America
+          city: Campinas
+          state: SP
+          zipCode: 13073-000
       properties:
         companyName:
          type: string
@@ -1351,6 +1382,21 @@ components:
 
     CompanyDetailOutput:
       type: object
+      example:
+        id: 09a46223-1757-454a-bd30-75b36f09e765
+        companyName: Banho e Tosa Patinhas
+        email: contato@patinhas.com.br
+        phone: "11912345678"
+        document: "12345678000195"
+        address:
+          street: Avenida São Paulo
+          number: "1500"
+          complement: Loja 2
+          neighborhood: Jardim America
+          city: Campinas
+          state: SP
+          zipCode: 13073-000
+        registeredAt: 2020-01-01T14:10:32Z
       properties:
         id:
          type: string
@@ -1376,6 +1422,17 @@ components:
     CompanyUpdateInput:
       type: object
       required: [companyName, phone, address]
+      example:
+        companyName: Banho e Tosa Patinhas
+        phone: "11912345678"
+        address:
+          street: Avenida São Paulo
+          number: "1500"
+          complement: Loja 2
+          neighborhood: Jardim America
+          city: Campinas
+          state: SP
+          zipCode: 13073-000
       properties:
         companyName:
          type: string
@@ -1386,6 +1443,11 @@ components:
 
     CompanySummaryOutput:
       type: object
+      example:
+        id: 09a46223-1757-454a-bd30-75b36f09e765
+        companyName: Banho e Tosa Patinhas
+        email: contato@patinhas.com.br
+        phone: "11912345678"
       properties:
         id:
          type: string
